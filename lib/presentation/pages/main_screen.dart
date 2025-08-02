@@ -4,23 +4,24 @@ import 'package:medimed/presentation/widgets/sidebar_navigator.dart';
 import 'package:medimed/utilities/adaptive_utils.dart';
 import 'package:sidebarx/sidebarx.dart';
 
-class MainScreen extends ConsumerWidget {
-  const MainScreen({
-    super.key,
-    required this.child,
-    required this.selectedIndex,
-    required this.onDestinationSelected,
-    required this.scaffoldKey,
-    required this.sidebarController,
-  });
+class MainScreen extends ConsumerStatefulWidget {
+  const MainScreen({super.key, required this.child});
 
   final Widget child;
-  final int selectedIndex;
-  final Function(int) onDestinationSelected;
-  final GlobalKey<ScaffoldState> scaffoldKey;
-  final SidebarXController sidebarController;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ConsumerStatefulWidget> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends ConsumerState<MainScreen> {
+  final GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+  final sidebarController = SidebarXController(
+    selectedIndex: 0,
+    extended: true,
+  );
+  int selectedIndex = 0;
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       key: scaffoldKey,
       appBar: // AppBar
@@ -38,11 +39,11 @@ class MainScreen extends ConsumerWidget {
               : null,
       // Drawer
       drawer: SidebarNavigator(controller: sidebarController),
-      body: Stack(
+      body: Row(
         children: [
-          child,
           if (context.isDesktop || context.isTablet)
             SidebarNavigator(controller: sidebarController),
+          Expanded(child: widget.child),
         ],
       ),
     );

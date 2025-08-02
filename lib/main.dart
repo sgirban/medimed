@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:medimed/router.dart';
 import 'package:medimed/theme/colours.dart';
+import 'package:medimed/utilities/hive_utils.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeHive();
   runApp(const ProviderScope(child: MyApp()));
 }
 

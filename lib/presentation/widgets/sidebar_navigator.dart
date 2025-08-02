@@ -65,8 +65,14 @@ class SidebarNavigator extends ConsumerWidget {
           icon: CupertinoIcons.book,
           label: 'Mod învățare',
           onTap: () {
-            // Handle navigation
             router.go('/practice');
+          },
+        ),
+        SidebarXItem(
+          icon: CupertinoIcons.doc_text_search,
+          label: 'Mod examen',
+          onTap: () {
+            router.go('/exam');
           },
         ),
       ],

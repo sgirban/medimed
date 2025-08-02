@@ -8,6 +8,7 @@ const secondaryColour = Color(0xFF2B308B);
 const tertiaryColour = Color(0xFF2975D9);
 const darkOutline = Color(0xFF1F1F1F);
 const lightOutline = Color(0xFF696E82);
+const darkerOutline = Color(0xff283480);
 final ThemeData themeData = ThemeData(
   brightness: Brightness.light,
   primaryColor: primaryColor,
