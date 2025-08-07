@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:hive/hive.dart';
 import 'package:medimed/data/models/chapter.dart';
 import 'package:medimed/data/models/question.dart';
@@ -12,6 +13,20 @@ class QuestionDataSource {
 
   Future<Question?> getQuestion(String id) async {
     return questionsBox.get(id);
+  }
+
+  List<String> getSomeRandomQuestions(String chapterId, {int count = 1}) {
+    final keys = questionsBox.keys.toList();
+    final rnd = Random();
+    final selectedIndices = <int>{};
+    while (selectedIndices.length < count &&
+        selectedIndices.length < keys.length) {
+      selectedIndices.add(rnd.nextInt(keys.length));
+    }
+    return selectedIndices
+        .map((index) => keys[index] as String)
+        .where((key) => key.startsWith(chapterId))
+        .toList();
   }
 
   Future<List<String>> getAllQuestionIds(String chapterId) async {

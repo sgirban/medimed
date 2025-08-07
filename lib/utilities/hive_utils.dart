@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:medimed/data/adapters/chapter_adaptor.dart';
 import 'package:medimed/data/adapters/question_adapter.dart';
@@ -11,7 +12,7 @@ Future<void> initializeHive() async {
   Hive.registerAdapter(ChapterAdapter());
 
   // Open boxes
-  await Hive.openLazyBox<Question>('questions');
+  final qbox = await Hive.openLazyBox<Question>('questions');
   await Hive.openBox<Chapter>('chapters');
   if (Hive.box<Chapter>('chapters').isEmpty) {
     // If the chapters box is empty, add some initial chapters
@@ -322,6 +323,44 @@ Future<void> initializeHive() async {
         title: 'Aplicații medicale',
         subject: 'Chemistry',
         chapterNumber: cnum++,
+      ),
+    );
+  }
+
+  if (kDebugMode) {
+    await qbox.clear();
+    await qbox.put(
+      'SU-1',
+      Question(
+        id: 'SU-1',
+        subject: 'Biology',
+        questionText:
+            'Selectati afirmatiile adevărate referitoare la functiile sistemului urinar:',
+        answers: [
+          'Principala functie a sistemului urinar este formarea urinei din serul sanguin (un fluidcomplet lipsit de proteine)',
+          'Functia primară a sistemului urinar este realizată de rinichi împreună cu alte organe asociate (structuri anexe)',
+          'Functia primară a sistemului urinar constă în reglarea compoziției şi a concentratie fluidelor extracelulare (plasma și fluidele tisulare)',
+          'Rinichii contribuie la mentinerea presiunii sângelui prin reglarea volumului plasmei sanguine',
+          'Rinichii si structurile anexe asigură reglarea echilibrului acido-bazic în mediul intracelular, prin reglarea presiunii sângelui',
+        ],
+        correctAnswers: [2, 3, 4],
+      ),
+    );
+    await qbox.put(
+      'SU-3',
+      Question(
+        id: 'SU-3',
+        subject: 'Biology',
+        questionText:
+            'Constituie componente ale sistemului urinar următoarele:',
+        answers: [
+          'Rinichii, organe pereche, localizati în cavitatea abdominală, retroperitoneal',
+          'Vezica urinară, situată în cavitatea abdominală, posterior de simfiza pubiană',
+          'Structurile anexe (ureterul, uretrele)',
+          'Structurile anexe (ureterele, vezica urinară)',
+          'Ureterul (organ pereche. tubular, care asigură transportul urinei de la rinichi la vezica urinară)',
+        ],
+        correctAnswers: [1, 4, 5],
       ),
     );
   }
